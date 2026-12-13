@@ -1,10 +1,7 @@
-# Parthenon-Hydro
+# Spartha
 
-`Parthenon-Hydro` is a finite volume, compressible hydrodynamics sample implementation using the
-performance portable adaptive mesh framework [Parthenon](https://github.com/lanl/parthenon) and [Kokkos](https://github.com/kokkos/kokkos).
-It is effectively a simplified version of [AthenaPK](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenapk)
-demonstrating the use of the Parthenon interfaces (including the testing framework) with a use-case that is more complex
-than the examples included in Parthenon itself.
+`Spartha` is an arbitrarily high-order finite-difference code for solving the ideal magnetohydrodynamics (MHD) equations, built on the block-structured and performance-portable frameworks [Parthenon](https://github.com/lanl/parthenon) and [Kokkos](https://github.com/kokkos/kokkos). It combines Weighted Essentially Non-Oscillatory (WENO) schemes with Unstaggered Constrained Transport (UCT) to achieve high-order spatial accuracy while preserving the divergence-free constraint on the magnetic field. `Spartha` is developed alongside its sister code [AthenaPK](https://gitlab.com/theias/hpc/jmstone/athena-parthenon/athenapk), sharing the underlying Parthenon framework while providing an alternative approach to the numerical solution of the ideal MHD equations.
+
 
 ## Features/algorithms
 
