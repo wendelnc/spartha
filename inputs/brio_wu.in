@@ -9,6 +9,7 @@ problem = Brio-Wu shock tube
 problem_id = brio_wu
 
 <problem/brio_wu>
+
 rho_l = 1.0
 vex_l = -0.4
 vey_l = 0.0
@@ -27,14 +28,14 @@ Bx_r  = 0.75
 By_r  = -1.0
 Bz_r  = 0.0
 
-x_discont = 0.0
+x_discont = 0.5
 
 <parthenon/mesh>
 refinement = none
 nghost = 3
 
 nx1 = 1024
-x1min = -1.0
+x1min = 0.0
 x1max = 1.0
 ix1_bc = outflow
 ox1_bc = outflow
@@ -52,27 +53,28 @@ ix3_bc = periodic
 ox3_bc = periodic
 
 <partheon/meshblock>
-nx1 = 128
+nx1 = 64
 nx2 = 1
 nx3 = 1
 
 <parthenon/output1>
 file_type = hdf5
-dt = 0.05
+dt = 0.1
 variables = prim, b
 id = prim_brio_wu
+#use_final_label = false
 
 <parthenon/time>
 integrator = rk3
-cfl = 0.5
-tlim = 0.2
-nlim = 10000
+cfl = 0.1
+tlim = 0.1
+nlim = -1
 
 <hydro>
 fluid = mhd
 reconstruction = weno5
 eos = adiabatic
-gamma = 1.666666666666667 
+gamma = 2.0
 
 <parthenon/Graphics>
 variables = cons

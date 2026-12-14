@@ -26,7 +26,7 @@ x_discont = -0.8
 refinement = none
 nghost = 3
 
-nx1 = 2048
+nx1 = 1024
 x1min = -1.0
 x1max =  1.0
 ix1_bc = outflow
@@ -45,7 +45,7 @@ ix3_bc = periodic
 ox3_bc = periodic
 
 <partheon/meshblock>
-nx1 = 2048
+nx1 = 64
 nx2 = 1
 nx3 = 1
 
@@ -53,7 +53,7 @@ nx3 = 1
 file_type = hdf5
 dt = 1.0
 variables = prim, b
-id = prim
+id = prim_shu_osher
 
 <parthenon/time>
 integrator = rk3

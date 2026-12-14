@@ -21,7 +21,7 @@ id = prim
 file_type  = hdf5       # Binary data dump
 variables  = prim       # variables to be output
 dt         = 0.1        # time increment between outputs
-id = prim
+id = prim_taylor_green
 
 <parthenon/time>
 cfl         = 0.3       # The Courant, Friedrichs, & Lewy (CFL) Number
@@ -31,7 +31,7 @@ integrator  = rk3       # time integration algorithm
 ncycle_out_mesh = -500  # print mesh structure every 500 cyles and on refinement
 
 <parthenon/mesh>
-nghost     = 2 
+nghost     = 3
 
 nx1        = 64        # Number of zones in X1-direction
 x1min      = -0.5      # minimum value of X1
@@ -61,7 +61,7 @@ nx3 = 64
 <hydro>
 fluid = mhd
 eos = adiabatic
-reconstruction = weno3
+reconstruction = weno5
 gamma           = 1.666666666666667         # gamma = C_p/C_v
 
 

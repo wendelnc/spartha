@@ -43,7 +43,8 @@ void ProblemGenerator(MeshBlock *pmb, ParameterInput *pin) {
   auto jb = pmb->cellbounds.GetBoundsJ(IndexDomain::interior);
   auto kb = pmb->cellbounds.GetBoundsK(IndexDomain::interior);
 
-  int nghost = pin->GetOrAddInteger("parthenon/mesh", "nghost", 3);
+  int nghost = pin->GetOrAddInteger("parthenon/mesh", "nghost", 2);
+
   int il = ib.s - nghost, iu = ib.e + nghost;
   int jl = jb.s - nghost, ju = jb.e + nghost;
 
