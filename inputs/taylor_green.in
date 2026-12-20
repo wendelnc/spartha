@@ -20,13 +20,13 @@ id = prim
 <parthenon/output2>
 file_type  = hdf5       # Binary data dump
 variables  = prim       # variables to be output
-dt         = 0.1        # time increment between outputs
+dt         = 1.0        # time increment between outputs
 id = prim_taylor_green
 
 <parthenon/time>
 cfl         = 0.3       # The Courant, Friedrichs, & Lewy (CFL) Number
 nlim        = -1        # cycle limit
-tlim        = 10.0       # time limit: 20tc where tc is L/V0
+tlim        = 1.0       # time limit: 20tc where tc is L/V0
 integrator  = rk3       # time integration algorithm
 ncycle_out_mesh = -500  # print mesh structure every 500 cyles and on refinement
 
@@ -54,14 +54,12 @@ ox3_bc     = periodic  # outer-X3 boundary flag
 pack_size = -1          # pack all blocks in a single pack (currently required)
 
 <parthenon/meshblock>
-nx1 = 64
-nx2 = 64
-nx3 = 64
+nx1 = 16
+nx2 = 16
+nx3 = 16
 
 <hydro>
 fluid = mhd
 eos = adiabatic
 reconstruction = weno5
 gamma           = 1.666666666666667         # gamma = C_p/C_v
-
-
