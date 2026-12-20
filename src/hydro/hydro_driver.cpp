@@ -20,10 +20,7 @@
 #include "../eos/adiabatic_mhd.hpp"
 #include "hydro.hpp"
 #include "hydro_driver.hpp"
-// #include "recon/mp_weno3.hpp"
-// #include "recon/mp_weno5.hpp"
-// #include "recon/mp_weno7.hpp"
-// #include "recon/mp_weno9.hpp"
+#include "recon/mp_smooth_alfven_bc.hpp"
 
 using namespace parthenon::driver::prelude;
 
@@ -156,6 +153,13 @@ TaskCollection HydroDriver::MakeTaskCollection(BlockList_t &blocks, int stage) {
                      integrator->beta[stage - 1] * integrator->dt);
     }
 
+    // ######################################################################
+    // Override the magnetic vector potential at the initial time
+    TaskID override_mp_bc = first_order_flux_correct;
+    if (stage == 1 && tm.time == 0.0) {override_mp_bc 
+      = tl.AddTask(first_order_flux_correct, override_mp_bc_2D, mu0);}
+    // ######################################################################
+
     // Unstaggered Constrained Transport Step
     Fluid fluid = hydro_pkg->Param<Fluid>("fluid");
     auto pmb = mu0->GetBlockData(0)->GetBlockPointer();
@@ -186,18 +190,39 @@ TaskCollection HydroDriver::MakeTaskCollection(BlockList_t &blocks, int stage) {
           tl.AddTask(update, AddSplitSourcesFirstOrder, mu0.get(), tm);
     } 
 
+    // ######################################################################
+    // Subtract off non-periodic part of Magnetic Potential
+    auto sub_mp_val = tl.AddTask(source_split_first_order, sub_mp_bc_2D, mu0);
+    // ######################################################################
+
     // Update ghost cells (local and non local)
     // Note that Parthenon also support to add those tasks manually for more fine-grained
     // control.
     auto bcstep1 = parthenon::AddBoundaryExchangeTasks(source_split_first_order | start_bnd, tl, mu0, pmesh->multilevel); 
 
+    // ######################################################################
+    // Add non-periodic part back-in to Magnetic Potential
+    auto add_mp_val = tl.AddTask(bcstep1, add_mp_bc_2D, mu0);
+    // ######################################################################
 
     // Unstaggered Constrained Transport Afterstep
     if (fluid == Fluid::mhd) {
       if (pmb->pmy_mesh->ndim == 2) {
 
         auto afterstep_flux = tl.AddTask(bcstep1, hj_afterstep_2d, mu0);
-        parthenon::AddBoundaryExchangeTasks(afterstep_flux | start_bnd, tl, mu0, pmesh->multilevel);
+        
+        // ######################################################################
+        // Subtract off non-periodic part of Magnetic Potential
+        auto sub_mp_val2 = tl.AddTask(afterstep_flux, sub_mp_bc_2D, mu0);
+        // ######################################################################
+                
+        // parthenon::AddBoundaryExchangeTasks(afterstep_flux | start_bnd, tl, mu0, pmesh->multilevel);
+        auto bcstep2 = parthenon::AddBoundaryExchangeTasks(sub_mp_val2 | start_bnd, tl, mu0, pmesh->multilevel); 
+
+        // ######################################################################
+        // Add non-periodic part back-in to Magnetic Potential
+        auto add_mp_val2 = tl.AddTask(bcstep2, add_mp_bc_2D, mu0);
+        // ######################################################################
 
       } else if (pmb->pmy_mesh->ndim == 3) {
 

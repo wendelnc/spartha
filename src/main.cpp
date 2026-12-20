@@ -75,8 +75,8 @@ int main(int argc, char *argv[]) {
   } else if (problem == "field_loop") {
     pman.app_input->ProblemGenerator = field_loop::ProblemGenerator;
     Hydro::ProblemInitPackageData = field_loop::ProblemInitPackageData;
-  // } else if (problem == "smooth_alfven_2d") {
-  //   pman.app_input->ProblemGenerator = smooth_alfven_2d::ProblemGenerator;
+  } else if (problem == "smooth_alfven_2d") {
+    pman.app_input->ProblemGenerator = smooth_alfven_2d::ProblemGenerator;
   } else if (problem == "cloud_shock") {
     pman.app_input->ProblemGenerator = cloud_shock::ProblemGenerator;
     pman.app_input->RegisterBoundaryCondition(parthenon::BoundaryFace::inner_x1,
