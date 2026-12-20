@@ -1,0 +1,55 @@
+# AthenaPK - a performance portable block structured AMR MHD code
+# Copyright (c) 2023, Athena Parthenon Collaboration. All rights reserved.
+# Licensed under the BSD 3-Clause License (the "LICENSE");
+
+<comment>
+problem = Circular Polarized Alfven Wave 
+
+<job>
+problem_id = smooth_alfven_2d
+
+<parthenon/mesh>
+refinement = none
+nghost = 5
+
+nx1 = 64
+x1min = 0.0
+x1max = 1.11803398874989484820458683436563811772030917980576286213544862270526046281
+ix1_bc = periodic
+ox1_bc = periodic
+
+nx2 = 128
+x2min = 0.0
+x2max = 2.23606797749978969640917366873127623544061835961152572427089724541052092563
+ix2_bc = periodic
+ox2_bc = periodic
+
+nx3 = 1
+x3min = -0.5
+x3max = 0.5
+ix3_bc = periodic
+ox3_bc = periodic
+
+<parthenon/meshblock>
+nx1 = 64
+nx2 = 128
+nx3 = 1
+
+<parthenon/time>
+integrator = rk3
+cfl = 0.1
+tlim = 1.0
+nlim = -1
+
+<hydro>
+fluid = mhd
+eos = adiabatic
+reconstruction = weno9
+gamma = 1.666666666666667 # gamma = C_p/C_v
+
+<parthenon/output0>
+file_type = hdf5
+dt = 1.0
+id = prim
+variables = prim
+
