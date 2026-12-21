@@ -8,8 +8,8 @@
 - Ideal magnetohydrodynamics (MHD)
   - Arbitrarily high-order finite-difference WENO reconstruction (third-, fifth-, seventh-, and ninth-order)
   - Unstaggered Constrained Transport (UCT) for maintaining the divergence-free magnetic field constraint
-  - All integrators currently supported by Parthenon: RK1, RK2, RK3, RK4, RK34 (SSP 4-stage RK3 Spiteri & Ruuth 2002), and VL2
   - Adiabatic equation of state
+- All integrators currently supported by Parthenon: RK1, RK2, RK3, RK4, RK34 (SSP 4-stage RK3 Spiteri & Ruuth 2002), and VL2
 - Static and adaptive mesh refinement
 - Problem generators for:
   - Shock-Tubes (Sod, Brio-Wu, Shu-Osher)
