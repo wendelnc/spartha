@@ -5,16 +5,20 @@
 
 ## Features/algorithms
 
-- Compressible hydrodynamics
-  - All integrators currently supported by Parthenon: RK1, RK2, RK3, and VL2
-  - Piecewise linear (PLM) reconstruction
-  - HLLE Riemann solver
+- Ideal magnetohydrodynamics (MHD)
+  - Arbitrarily high-order finite-difference WENO reconstruction (third-, fifth-, seventh-, and ninth-order)
+  - Unstaggered Constrained Transport (UCT) for maintaining the divergence-free magnetic field constraint
+  - All integrators currently supported by Parthenon: RK1, RK2, RK3, RK4, RK34 (SSP 4-stage RK3 Spiteri & Ruuth 2002), and VL2
   - Adiabatic equation of state
 - Static and adaptive mesh refinement
-- Problem generators for
-  - a linear wave
-  - blast wave
-  - Kelvin-Helmholtz instability
+- Problem generators for:
+  - Shock-Tubes (Sod, Brio-Wu, Shu-Osher)
+  - Circularly polarized Alfvén wave and linear waves
+  - Cloud-Shock
+  - Field-Loop
+  - Orszag-Tang
+  - Symmetric Implosion and 2D Riemann
+  - Turbulence and Taylor-Green Vortex
 
 ## Getting in touch
 
@@ -24,9 +28,7 @@ If you
 * would like to contribute, or
 * have a general question or comment
 
-please either
-- open an issue/merge request, or
-- contact us in the Parthenon channel on matrix.org [#parthenon-general:matrix.org](https://app.element.io/#/room/#parthenon-general:matrix.org)
+please open an issue/merge request
 
 ## Getting started
 
@@ -37,9 +39,9 @@ please either
 ##### Required
 
 * CMake 3.13 or greater
-* C++17 compatible compiler
-* Parthenon (using the submodule version provided by AthenaPK)
-* Kokkos (using the submodule version provided by AthenaPK)
+* C++20 compatible compiler
+* Parthenon (using the submodule version provided by Spartha)
+* Kokkos (using the submodule version provided by Spartha)
 
 ##### Optional
 
@@ -47,23 +49,18 @@ please either
 * OpenMP (for host parallelism. Note that MPI is the recommended option for on-node parallelism.)
 * HDF5 (for outputs)
 
-#### Building Parthenon-Hydro
+#### Building Spartha
 
-`Parthenon-Hydro` is also used for integration testing and therefore closely tracks the `develop` branch of Parthenon.
-For this reason, it is highly recommended to only use `Parthenon-Hydro` with the Kokkos and Parthenon versions that are
-provided by the submodules and to build everything together from source.
-Neither other versions or nor using preinstalled Parthenon/Kokkos libraries have been tested.
+Obtain all (Spartha, Parthenon, and Kokkos) sources
 
-Obtain all (Parthenon-Hydro, Parthenon, and Kokkos) sources
-
-    git clone https://github.com/pgrete/parthenon-hydro
-    cd parthenon-hydro
+    git clone https://github.com/wendelnc/spartha
+    cd spartha
 
     # get submodules (mainly Kokkos and Parthenon)
     git submodule init
     git submodule update
 
-Most of the general build instructions and options for Parthenon (see [here](https://github.com/lanl/parthenon/blob/develop/docs/building.md)) also apply to `Parthenon-Hydro`.
+Most of the general build instructions and options for Parthenon (see [here](https://github.com/lanl/parthenon/blob/develop/docs/building.md)) also apply to `Spartha`.
 The following examples are a few standard cases.
 
 Most simple configuration (only CPU, no MPI, no HDF5)
@@ -77,19 +74,16 @@ An Intel Skylake system (AVX512 instructions) with NVidia Volta V100 GPUs and wi
     cmake -S. -Bbuild-gpu -DKokkos_ARCH_SKX=ON -DKokkos_ENABLE_CUDA=ON -DKokkos_ARCH_VOLTA70=ON ../
     cd build-gpu && make
 
-#### Run Parthenon-Hydro
+
+#### Run Spartha
 
 Some example input files are provided in the [inputs](inputs/) folder.
 
-    # for a simple linear wave test run
-    ./bin/parthenon-hydro -i ../inputs/linear_wave3d.in
+```bash
+# for a simple shock tube test run
+./bin/spartha -i ../inputs/sod.in
+```
 
-    # to run a convergence test:
-    for M in 16 32 64 128; do
-      export N=$M;
-      ./bin/parthenon-hydro -i ../inputs/linear_wave3d.in parthenon/meshblock/nx1=$((2*N)) parthenon/meshblock/nx2=$N parthenon/meshblock/nx3=$N parthenon/mesh/nx1=$((2*M)) parthenon/mesh/nx2=$M parthenon/mesh/nx3=$M
-    done
+For examples of how to visualize simulation results, see the [`wendelnc/plotting_examples`](../../tree/wendelnc/plotting_examples) branch, which includes a Jupyter notebook demonstrating how to plot results from multiple input files.
 
-    # and check the resulting errors
-    cat linearwave-errors.dat
 
